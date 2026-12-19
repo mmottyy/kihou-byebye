@@ -4,6 +4,11 @@
   // テンプレートから作ったリポジトリでは、最初の push で自動的にリポジトリ名へ置き換わります。
   "name": "kihou-byebye",
   "compatibility_date": "2026-12-17",
+  // workers.dev の URL で公開し、PR ごとのプレビュー URL も作ります。
+  "workers_dev": true,
+  "preview_urls": true,
+  // PR のプレビュー（`wrangler preview`）に必要。中身は空でよい（assets などは上の設定がそのまま使われる）。
+  "previews": {},
   "assets": {
     // public/ に置いたファイルが、そのまま公開されます（ビルド不要）。
     "directory": "./public",

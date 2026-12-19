@@ -1,27 +1,10 @@
 :root {
   --bg: #f6f7f9;
-  --surface: #ffffff;
   --text: #1f2933;
-  --muted: #5b6672;
-  --accent: #0f766e;
-  --accent-text: #ffffff;
-  --border: #d9dee4;
-  --radius: 14px;
-  color-scheme: light dark;
+  --accent: #2563eb;
+  color-scheme: light;
   font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
   line-height: 1.6;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111418;
-    --surface: #1b2027;
-    --text: #e6e9ed;
-    --muted: #a3adb8;
-    --accent: #2dd4bf;
-    --accent-text: #062925;
-    --border: #2c333c;
-  }
 }
 
 * {
@@ -34,57 +17,15 @@ body {
   color: var(--text);
 }
 
+/* 404 ページなどの普通のページ */
 .app {
   max-width: 34rem;
   margin: 0 auto;
   padding: 1.5rem 1rem 3rem;
 }
 
-h1 {
-  font-size: 1.6rem;
-  margin: 0 0 0.25rem;
-}
-
-h2 {
-  font-size: 1.1rem;
-  margin: 0;
-}
-
-.lead,
-.hint {
-  color: var(--muted);
-}
-
-.hint {
-  font-size: 0.9rem;
-  margin: 0.25rem 0 0;
-}
-
 a {
   color: var(--accent);
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  margin-top: 1.5rem;
-  text-align: center;
-}
-
-.count {
-  display: block;
-  font-size: 3.5rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  margin: 0.75rem 0;
-}
-
-.buttons {
-  display: flex;
-  gap: 0.75rem;
-  justify-content: center;
 }
 
 button {
@@ -92,31 +33,266 @@ button {
   cursor: pointer;
 }
 
-.buttons button {
-  min-width: 5.5rem;
-  min-height: 3.25rem;
-  font-size: 1.5rem;
-  border: none;
-  border-radius: var(--radius);
-  background: var(--accent);
-  color: var(--accent-text);
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
 }
 
-.buttons button:active {
+/* ---------- ゲーム画面 ---------- */
+
+html:has(.game-body),
+.game-body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.game-body {
+  position: fixed;
+  inset: 0;
+  background: #040508;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.screen:active {
+  cursor: grabbing;
+}
+
+/* フィルムの下に見えるスマホの画面：何も映っていない、つやのある黒いガラス */
+.display {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(140% 90% at 20% 0%, rgba(120, 150, 200, 0.16), transparent 55%),
+    radial-gradient(120% 80% at 100% 100%, rgba(60, 80, 120, 0.14), transparent 60%),
+    linear-gradient(180deg, #0d1118 0%, #07090e 55%, #040508 100%);
+}
+
+/* ガラスに映り込むかすかな光 */
+.display::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 0 35%, rgba(255, 255, 255, 0.05) 42%, transparent 52%);
+}
+
+/* フィルムの質感：斜めのツヤと、縁の細い線 */
+.film {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.1) 32%, rgba(255, 255, 255, 0.03) 38%, transparent 46%),
+    linear-gradient(115deg, transparent 58%, rgba(255, 255, 255, 0.06) 64%, transparent 70%),
+    rgba(255, 255, 255, 0.035);
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 255, 255, 0.12),
+    inset 0 0 0 4px rgba(0, 0, 0, 0.08),
+    inset 0 0 40px rgba(255, 255, 255, 0.06);
+}
+
+/* 気泡 */
+.bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  will-change: transform;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.75) 0 8%, rgba(255, 255, 255, 0.12) 22%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.3) 85%, rgba(255, 255, 255, 0.55) 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.85),
+    inset 0 0 8px rgba(255, 255, 255, 0.55),
+    0 0 8px rgba(255, 255, 255, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.18);
+  -webkit-backdrop-filter: brightness(1.18) saturate(0.85);
+  backdrop-filter: brightness(1.18) saturate(0.85);
+}
+
+.bubble.is-born {
+  animation: born 0.3s ease-out;
+}
+
+.bubble.is-merged {
+  animation: wobble 0.35s ease-out;
+}
+
+@keyframes born {
+  from { opacity: 0; filter: brightness(2); }
+}
+
+@keyframes wobble {
+  40% { filter: brightness(1.6); box-shadow: inset 0 0 0 2.5px #fff, inset 0 0 10px #fff, 0 0 16px rgba(255, 255, 255, 0.8); }
+}
+
+/* ぷすっ */
+.pop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #fff;
+  text-shadow: 0 0 6px rgba(120, 200, 255, 0.9), 0 1px 3px rgba(0, 0, 0, 0.5);
+  animation: pop 0.9s ease-out forwards;
+  white-space: nowrap;
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.4); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1.25); }
+  100% { opacity: 0; transform: translate(-50%, -110%) scale(1); }
+}
+
+/* 残り数とタイム */
+.hud {
+  position: absolute;
+  top: max(0.8rem, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1rem;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(10, 15, 35, 0.45);
+  color: #fff;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hint-toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 2rem);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: rgba(10, 15, 35, 0.6);
+  color: #fff;
+  font-size: 0.9rem;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.hint-toast.is-hidden {
+  opacity: 0;
+}
+
+/* クリア画面 */
+.clear {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgba(8, 12, 30, 0.55);
+  animation: fade 0.3s ease-out;
+}
+
+.clear[hidden] {
+  display: none;
+}
+
+.clear-card {
+  width: min(100%, 22rem);
+  padding: 1.75rem 1.25rem 1.5rem;
+  border-radius: 1.5rem;
+  text-align: center;
+  color: #1f2933;
+  background: linear-gradient(160deg, #ffffff, #eef6ff);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), 0 0 0 4px rgba(255, 255, 255, 0.35);
+  animation: hooray 0.6s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.clear-kicker {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: #2563eb;
+}
+
+.clear-title {
+  margin: 0.3rem 0 0.5rem;
+  font-size: 1.9rem;
+  line-height: 1.25;
+  background: linear-gradient(90deg, #f59e0b, #ec4899, #6366f1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.clear-message {
+  margin: 0;
+  color: #475569;
+}
+
+.clear-time {
+  margin: 1rem 0 1.25rem;
+  font-size: 1rem;
+}
+
+.clear-time strong {
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.again {
+  width: 100%;
+  min-height: 3.25rem;
+  border: none;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.again:active {
   transform: scale(0.97);
 }
 
-.text-button {
-  margin-top: 1rem;
-  min-height: 2.75rem;
-  padding: 0 1rem;
-  border: none;
-  background: none;
-  color: var(--muted);
-  text-decoration: underline;
+.again:focus-visible {
+  outline-color: #2563eb;
 }
 
-:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@keyframes hooray {
+  from { opacity: 0; transform: scale(0.6) rotate(-4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .pop,
+  .clear,
+  .clear-card {
+    animation-duration: 0.01s !important;
+  }
 }
