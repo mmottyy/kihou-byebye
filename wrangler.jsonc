@@ -7,6 +7,8 @@
   // workers.dev の URL で公開し、PR ごとのプレビュー URL も作ります。
   "workers_dev": true,
   "preview_urls": true,
+  // PR のプレビュー（`wrangler preview`）に必要。中身は空でよい（assets などは上の設定がそのまま使われる）。
+  "previews": {},
   "assets": {
     // public/ に置いたファイルが、そのまま公開されます（ビルド不要）。
     "directory": "./public",
