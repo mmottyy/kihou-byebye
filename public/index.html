@@ -2,31 +2,66 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>kihou-byebye</title>
-    <meta name="description" content="Cloudflare Workers で動く静的アプリのひな形です。">
-    <meta name="theme-color" content="#0f766e">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>気泡バイバイ</title>
+    <meta name="description" content="保護フィルムに入った気泡を、指で画面の端まで押し出して消すゲーム。">
+    <meta name="theme-color" content="#1d2a4a">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/style.css">
     <script type="module" src="/app.js"></script>
   </head>
-  <body>
-    <main class="app">
-      <header>
-        <h1>kihou-byebye</h1>
-        <p class="lead">このページはテンプレートのサンプルです。作りたいアプリを Claude に伝えると、ここが置き換わります。</p>
-      </header>
-
-      <section class="card" aria-labelledby="counter-heading">
-        <h2 id="counter-heading">サンプル：タップカウンター</h2>
-        <p class="hint">数はこの端末のブラウザに保存されます。</p>
-        <output id="count" class="count" aria-live="polite">0</output>
-        <div class="buttons">
-          <button type="button" id="decrement" aria-label="1減らす">−</button>
-          <button type="button" id="increment" aria-label="1増やす">＋</button>
+  <body class="game-body">
+    <main id="screen" class="screen" aria-label="フィルムを貼ったばかりの画面。指でなぞって気泡を端まで押し出してください。">
+      <!-- 下に見える架空のホーム画面（実在の OS には似せない） -->
+      <div class="home" aria-hidden="true">
+        <div class="status-bar">
+          <span id="clock" class="clock">12:00</span>
+          <span class="status-icons"><span class="signal"></span><span class="battery"></span></span>
         </div>
-        <button type="button" id="reset" class="text-button">リセット</button>
-      </section>
+        <div class="widget">
+          <span class="widget-day">きょう</span>
+          <span class="widget-text">フィルム日和</span>
+        </div>
+        <ul class="icon-grid">
+          <li><span class="icon c1">そ</span>そらもよう</li>
+          <li><span class="icon c2">ノ</span>ノート</li>
+          <li><span class="icon c3">こ</span>ことり</li>
+          <li><span class="icon c4">ま</span>まちあるき</li>
+          <li><span class="icon c5">う</span>うたげ</li>
+          <li><span class="icon c6">て</span>てがみ</li>
+          <li><span class="icon c7">か</span>かぞえる</li>
+          <li><span class="icon c8">ほ</span>ほしぞら</li>
+          <li><span class="icon c9">ゆ</span>ゆうびん</li>
+          <li><span class="icon c10">り</span>りょうり</li>
+          <li><span class="icon c11">し</span>しゃしん箱</li>
+          <li><span class="icon c12">は</span>はかる</li>
+        </ul>
+        <div class="dock">
+          <span class="icon c3">わ</span>
+          <span class="icon c6">と</span>
+          <span class="icon c9">め</span>
+          <span class="icon c1">き</span>
+        </div>
+      </div>
+
+      <div id="bubbles" class="bubbles"></div>
+      <div class="film" aria-hidden="true"></div>
+
+      <div class="hud" aria-live="polite">
+        <span>のこり <strong id="remaining">0</strong></span>
+        <span id="timer" class="timer">0.0秒</span>
+      </div>
+      <p id="hint" class="hint-toast">指でなぞって、気泡を画面の端まで押し出そう</p>
     </main>
+
+    <section id="clear" class="clear" hidden aria-labelledby="clear-title">
+      <div class="clear-card">
+        <p class="clear-kicker">ALL CLEAR</p>
+        <h1 id="clear-title" class="clear-title">完璧な貼りっぷり！</h1>
+        <p id="clear-message" class="clear-message"></p>
+        <p class="clear-time">タイム <strong id="clear-time">0.0秒</strong></p>
+        <button type="button" id="again" class="again">もう1回</button>
+      </div>
+    </section>
   </body>
 </html>
