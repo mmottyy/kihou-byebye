@@ -77,7 +77,7 @@ describe("strokeSpeed", () => {
 describe("押す", () => {
   it("指が触れた気泡は、なぞった方向へ同じだけ動く", () => {
     const g = game([{ id: 1, x: 200, y: 400, r: 20 }]);
-    const { game: next, events } = applyStroke(g, { x0: 180, y0: 400, x1: 190, y1: 395, speed: 0.5 });
+    const { game: next, events } = applyStroke(g, { x0: 180, y0: 400, x1: 190, y1: 395, speed: 0.5 }, { gather: 0 });
     expect(next.bubbles[0]).toMatchObject({ id: 1, x: 210, y: 395, r: 20 });
     expect(events).toEqual([]);
   });
@@ -86,6 +86,13 @@ describe("押す", () => {
     const g = game([{ id: 1, x: 200, y: 400, r: 20 }]);
     const { game: next } = applyStroke(g, { x0: 50, y0: 100, x1: 60, y1: 100, speed: 0.5 });
     expect(next.bubbles[0]).toMatchObject({ x: 200, y: 400 });
+  });
+
+  it("触れた気泡は指の位置へ少し寄せられる", () => {
+    const g = game([{ id: 1, x: 200, y: 400, r: 20 }]);
+    const { game: next } = applyStroke(g, { x0: 180, y0: 400, x1: 190, y1: 400, speed: 0.5 }, { gather: 0.5 });
+    // 10 動いて 210、指（190）との差の半分だけ寄って 200
+    expect(next.bubbles[0].x).toBeCloseTo(200, 5);
   });
 
   it("元のゲームの状態を書き換えない", () => {
@@ -98,7 +105,7 @@ describe("押す", () => {
 describe("端で消える", () => {
   it("端まで押し出すと pop して消える", () => {
     const g = game([{ id: 1, x: 30, y: 400, r: 20 }]);
-    const { game: next, events } = applyStroke(g, { x0: 50, y0: 400, x1: 30, y1: 400, speed: 0.5 });
+    const { game: next, events } = applyStroke(g, { x0: 50, y0: 400, x1: 30, y1: 400, speed: 0.5 }, { gather: 0 });
     expect(next.bubbles).toEqual([]);
     expect(events).toHaveLength(1);
     expect(events[0]).toMatchObject({ type: "pop", bubble: { id: 1 }, at: { x: 10, y: 400 } });
@@ -138,6 +145,31 @@ describe("くっつく", () => {
     expect(next.bubbles[0].r).toBeCloseTo(25, 5);
     expect(area(next.bubbles)).toBeCloseTo(area(g.bubbles), 5);
     expect(events).toEqual([expect.objectContaining({ type: "merge", removedId: 2 })]);
+  });
+
+  it("縁が触れただけでも合体する", () => {
+    const { bubbles } = mergeBubbles([
+      { id: 1, x: 100, y: 100, r: 10 },
+      { id: 2, x: 120, y: 100, r: 10 },
+    ]);
+    expect(bubbles).toHaveLength(1);
+  });
+
+  it("指で2つの気泡をまとめてなぞると、寄せ集められて合体する", () => {
+    let g = game([
+      { id: 1, x: 200, y: 380, r: 15 },
+      { id: 2, x: 200, y: 425, r: 15 },
+    ]);
+    // 2つの間を右へゆっくりなぞる（両方に指が触れている）
+    let merged = false;
+    for (let x = 170; x < 260 && !merged; x += 5) {
+      const res = applyStroke(g, { x0: x, y0: 402, x1: x + 5, y1: 402, speed: 0.3 });
+      g = res.game;
+      merged = res.events.some((e) => e.type === "merge");
+    }
+    expect(merged).toBe(true);
+    expect(g.bubbles).toHaveLength(1);
+    expect(g.bubbles[0].r).toBeCloseTo(Math.sqrt(450), 5);
   });
 
   it("面積で重み付けした位置になる", () => {

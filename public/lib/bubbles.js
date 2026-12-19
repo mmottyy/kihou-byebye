@@ -10,8 +10,10 @@ export const DEFAULTS = Object.freeze({
   splitMinR: 14,
   /** 分裂・誕生直後に、くっついたり再分裂したりしない時間 */
   immuneMs: 450,
-  /** 中心どうしの距離が (r1 + r2) × この値より近いとくっつく */
-  mergeOverlap: 0.85,
+  /** 中心どうしの距離が (r1 + r2) × この値以下になったらくっつく（1 なら縁が触れた瞬間） */
+  mergeOverlap: 1,
+  /** 指が触れている気泡を、指の位置へ寄せる割合（1区間ごと）。寄せられた気泡どうしが合体する */
+  gather: 0.12,
   /** 中心が端からこの割合（半径に対して）より外へ出たら消える */
   escapeRatio: 0.5,
 });
@@ -128,7 +130,7 @@ export function mergeBubbles(bubbles, { now = 0, immuneMs = DEFAULTS.immuneMs, m
       for (let j = i + 1; j < list.length; j++) {
         const b = list[j];
         if (isImmune(b, now, immuneMs)) continue;
-        if (Math.hypot(a.x - b.x, a.y - b.y) < (a.r + b.r) * mergeOverlap) {
+        if (Math.hypot(a.x - b.x, a.y - b.y) <= (a.r + b.r) * mergeOverlap) {
           const merged = mergePair(a, b);
           merges.push({ into: merged, removedId: merged.id === a.id ? b.id : a.id });
           list = list.filter((_, k) => k !== i && k !== j);
@@ -176,7 +178,12 @@ export function applyStroke(game, stroke, options = {}) {
       events.push({ type: "split", fromId: b.id, pieces: result.pieces });
       for (const p of result.pieces) moved.push({ ...p, x: p.x + dx, y: p.y + dy });
     } else {
-      moved.push({ ...b, x: b.x + dx, y: b.y + dy });
+      // なぞった分だけ動かし、指の位置へ少し寄せる（ヘラで集めるように）。
+      // 分裂した直後の気泡は寄せない（すぐに元へ戻らないように）
+      const pull = isImmune(b, now, o.immuneMs) ? 0 : o.gather;
+      const x = b.x + dx;
+      const y = b.y + dy;
+      moved.push({ ...b, x: x + (x1 - x) * pull, y: y + (y1 - y) * pull });
     }
   }
 
