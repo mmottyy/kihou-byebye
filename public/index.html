@@ -5,44 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>気泡バイバイ</title>
     <meta name="description" content="保護フィルムに入った気泡を、指で画面の端まで押し出して消すゲーム。">
-    <meta name="theme-color" content="#1d2a4a">
+    <meta name="theme-color" content="#05070c">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/style.css">
     <script type="module" src="/app.js"></script>
   </head>
   <body class="game-body">
     <main id="screen" class="screen" aria-label="フィルムを貼ったばかりの画面。指でなぞって気泡を端まで押し出してください。">
-      <!-- 下に見える架空のホーム画面（実在の OS には似せない） -->
-      <div class="home" aria-hidden="true">
-        <div class="status-bar">
-          <span id="clock" class="clock">12:00</span>
-          <span class="status-icons"><span class="signal"></span><span class="battery"></span></span>
-        </div>
-        <div class="widget">
-          <span class="widget-day">きょう</span>
-          <span class="widget-text">フィルム日和</span>
-        </div>
-        <ul class="icon-grid">
-          <li><span class="icon c1">そ</span>そらもよう</li>
-          <li><span class="icon c2">ノ</span>ノート</li>
-          <li><span class="icon c3">こ</span>ことり</li>
-          <li><span class="icon c4">ま</span>まちあるき</li>
-          <li><span class="icon c5">う</span>うたげ</li>
-          <li><span class="icon c6">て</span>てがみ</li>
-          <li><span class="icon c7">か</span>かぞえる</li>
-          <li><span class="icon c8">ほ</span>ほしぞら</li>
-          <li><span class="icon c9">ゆ</span>ゆうびん</li>
-          <li><span class="icon c10">り</span>りょうり</li>
-          <li><span class="icon c11">し</span>しゃしん箱</li>
-          <li><span class="icon c12">は</span>はかる</li>
-        </ul>
-        <div class="dock">
-          <span class="icon c3">わ</span>
-          <span class="icon c6">と</span>
-          <span class="icon c9">め</span>
-          <span class="icon c1">き</span>
-        </div>
-      </div>
+      <!-- フィルムの下に見えるスマホの画面（何も表示していない、つやのあるガラス） -->
+      <div class="display" aria-hidden="true"></div>
 
       <div id="bubbles" class="bubbles"></div>
       <div class="film" aria-hidden="true"></div>

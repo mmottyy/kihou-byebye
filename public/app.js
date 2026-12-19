@@ -7,7 +7,6 @@ const remainingEl = document.getElementById("remaining");
 const timerEl = document.getElementById("timer");
 const hintEl = document.getElementById("hint");
 const clearEl = document.getElementById("clear");
-const clockEl = document.getElementById("clock");
 
 let game;
 let rect = screen.getBoundingClientRect();
@@ -170,11 +169,6 @@ window.addEventListener("resize", () => {
   dirty = true;
 });
 
-function updateClock() {
-  const d = new Date();
-  clockEl.textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`;
-}
-
 function frame(now) {
   if (dirty) {
     render();
@@ -184,7 +178,5 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-updateClock();
-setInterval(updateClock, 15000);
 newGame();
 requestAnimationFrame(frame);

@@ -50,7 +50,7 @@ html:has(.game-body),
 .game-body {
   position: fixed;
   inset: 0;
-  background: #0b1020;
+  background: #040508;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -69,123 +69,22 @@ html:has(.game-body),
   cursor: grabbing;
 }
 
-/* 架空のホーム画面 */
-.home {
+/* フィルムの下に見えるスマホの画面：何も映っていない、つやのある黒いガラス */
+.display {
   position: absolute;
   inset: 0;
-  padding: max(0.6rem, env(safe-area-inset-top)) 1.25rem max(1rem, env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
-  color: #fff;
   background:
-    radial-gradient(120% 70% at 85% 10%, rgba(255, 186, 120, 0.55), transparent 60%),
-    radial-gradient(90% 60% at 10% 90%, rgba(80, 220, 200, 0.45), transparent 60%),
-    linear-gradient(160deg, #2b3a7a 0%, #4b2f72 45%, #1b5a6e 100%);
+    radial-gradient(140% 90% at 20% 0%, rgba(120, 150, 200, 0.16), transparent 55%),
+    radial-gradient(120% 80% at 100% 100%, rgba(60, 80, 120, 0.14), transparent 60%),
+    linear-gradient(180deg, #0d1118 0%, #07090e 55%, #040508 100%);
 }
 
-.status-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.85rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  padding: 0 0.25rem;
-}
-
-.status-icons {
-  display: flex;
-  gap: 0.4rem;
-  align-items: center;
-}
-
-.signal {
-  width: 1rem;
-  height: 0.6rem;
-  background: linear-gradient(90deg, #fff 0 20%, transparent 20% 27%, #fff 27% 47%, transparent 47% 54%, #fff 54% 74%, transparent 74% 81%, rgba(255, 255, 255, 0.4) 81%);
-  clip-path: polygon(0 100%, 100% 0, 100% 100%);
-}
-
-.battery {
-  width: 1.4rem;
-  height: 0.65rem;
-  border: 1.5px solid #fff;
-  border-radius: 3px;
-  background: linear-gradient(90deg, #fff 70%, transparent 70%) padding-box;
-}
-
-.widget {
-  margin-top: 0.5rem;
-  padding: 0.9rem 1rem;
-  border-radius: 1.2rem;
-  background: rgba(255, 255, 255, 0.16);
-  display: flex;
-  flex-direction: column;
-}
-
-.widget-day {
-  font-size: 0.8rem;
-  opacity: 0.8;
-}
-
-.widget-text {
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-
-.icon-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem 0.5rem;
-  font-size: 0.68rem;
-  text-align: center;
-}
-
-.icon-grid li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
-  white-space: nowrap;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-}
-
-.icon {
-  width: 3.2rem;
-  height: 3.2rem;
-  border-radius: 30%;
-  display: grid;
-  place-items: center;
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
-}
-
-.c1 { background: linear-gradient(135deg, #7dd3fc, #2563eb); }
-.c2 { background: linear-gradient(135deg, #fde68a, #f59e0b); }
-.c3 { background: linear-gradient(135deg, #86efac, #16a34a); }
-.c4 { background: linear-gradient(135deg, #fca5a5, #dc2626); }
-.c5 { background: linear-gradient(135deg, #f0abfc, #a21caf); }
-.c6 { background: linear-gradient(135deg, #fdba74, #ea580c); }
-.c7 { background: linear-gradient(135deg, #a5b4fc, #4338ca); }
-.c8 { background: linear-gradient(135deg, #475569, #0f172a); }
-.c9 { background: linear-gradient(135deg, #5eead4, #0f766e); }
-.c10 { background: linear-gradient(135deg, #fecdd3, #e11d48); }
-.c11 { background: linear-gradient(135deg, #e2e8f0, #64748b); }
-.c12 { background: linear-gradient(135deg, #d9f99d, #65a30d); }
-
-.dock {
-  margin-top: auto;
-  padding: 0.8rem;
-  border-radius: 1.6rem;
-  background: rgba(255, 255, 255, 0.18);
-  display: flex;
-  justify-content: space-around;
+/* ガラスに映り込むかすかな光 */
+.display::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 0 35%, rgba(255, 255, 255, 0.05) 42%, transparent 52%);
 }
 
 /* フィルムの質感：斜めのツヤと、縁の細い線 */
@@ -266,7 +165,7 @@ html:has(.game-body),
 /* 残り数とタイム */
 .hud {
   position: absolute;
-  top: calc(max(0.6rem, env(safe-area-inset-top)) + 1.8rem);
+  top: max(0.8rem, env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -284,7 +183,7 @@ html:has(.game-body),
 .hint-toast {
   position: absolute;
   left: 50%;
-  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 6.5rem);
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 2rem);
   transform: translateX(-50%);
   width: max-content;
   max-width: calc(100% - 2rem);
