@@ -2,7 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   // Worker の名前。公開 URL（https://<name>.<サブドメイン>.workers.dev）にもなります。
   // テンプレートから作ったリポジトリでは、最初の push で自動的にリポジトリ名へ置き換わります。
-  "name": "workers-app-factory",
+  "name": "kihou-byebye",
   "compatibility_date": "2026-12-17",
   "assets": {
     // public/ に置いたファイルが、そのまま公開されます（ビルド不要）。
