@@ -50,17 +50,62 @@ html:has(.game-body),
 .game-body {
   position: fixed;
   inset: 0;
-  background: #040508;
+  display: grid;
+  place-items: center;
+  /* スマホを置いている机 */
+  background: radial-gradient(120% 90% at 50% 30%, #3a3633 0%, #24211f 60%, #171514 100%);
+  touch-action: none;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-.screen {
+/* スマホの外枠（特定の機種には似せない、角の丸い板） */
+.phone {
+  --bezel: clamp(8px, 2.6vmin, 14px);
+  position: relative;
+  height: min(calc(100dvh - 24px), calc((100vw - 24px) * 2.1), 900px);
+  aspect-ratio: 1 / 2.1;
+  padding: var(--bezel);
+  border-radius: calc(var(--bezel) * 4.2);
+  background: linear-gradient(145deg, #2c2f35 0%, #121316 45%, #1c1e22 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.14),
+    inset 0 0 0 4px #0a0b0d,
+    0 1px 0 1px #50545c,
+    0 18px 40px rgba(0, 0, 0, 0.55),
+    0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* 側面のボタン */
+.phone::before,
+.phone::after {
+  content: "";
   position: absolute;
-  inset: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #3c4048, #1b1d21);
+}
+
+.phone::before {
+  right: -3px;
+  top: 22%;
+  height: 9%;
+}
+
+.phone::after {
+  left: -3px;
+  top: 18%;
+  height: 14%;
+}
+
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
+  border-radius: calc(var(--bezel) * 3);
   touch-action: none;
   cursor: grab;
 }
@@ -69,22 +114,25 @@ html:has(.game-body),
   cursor: grabbing;
 }
 
-/* フィルムの下に見えるスマホの画面：何も映っていない、つやのある黒いガラス */
+/* フィルムの下に見えるスマホの画面：電源の入った、何も映っていない黒い画面 */
 .display {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(140% 90% at 20% 0%, rgba(120, 150, 200, 0.16), transparent 55%),
-    radial-gradient(120% 80% at 100% 100%, rgba(60, 80, 120, 0.14), transparent 60%),
-    linear-gradient(180deg, #0d1118 0%, #07090e 55%, #040508 100%);
+  background: radial-gradient(130% 80% at 50% 35%, #1a1a1c 0%, #101011 60%, #09090a 100%);
 }
 
-/* ガラスに映り込むかすかな光 */
-.display::after {
-  content: "";
+/* 画面上部のカメラ穴 */
+.camera {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(125deg, transparent 0 35%, rgba(255, 255, 255, 0.05) 42%, transparent 52%);
+  top: calc(var(--bezel) * 1.1);
+  left: 50%;
+  width: calc(var(--bezel) * 1.5);
+  height: calc(var(--bezel) * 1.5);
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #2a3140 0 20%, #050506 45%);
+  box-shadow: 0 0 0 1.5px #000;
+  pointer-events: none;
 }
 
 /* フィルムの質感：斜めのツヤと、縁の細い線 */
@@ -92,14 +140,12 @@ html:has(.game-body),
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.1) 32%, rgba(255, 255, 255, 0.03) 38%, transparent 46%),
-    linear-gradient(115deg, transparent 58%, rgba(255, 255, 255, 0.06) 64%, transparent 70%),
-    rgba(255, 255, 255, 0.035);
+  border-radius: inherit;
+  /* 1か所だけのやわらかい映り込みと、フィルムの縁の細い線 */
+  background: linear-gradient(120deg, transparent 0 30%, rgba(255, 255, 255, 0.05) 38%, transparent 48%);
   box-shadow:
-    inset 0 0 0 3px rgba(255, 255, 255, 0.12),
-    inset 0 0 0 4px rgba(0, 0, 0, 0.08),
-    inset 0 0 40px rgba(255, 255, 255, 0.06);
+    inset 0 0 0 2px rgba(255, 255, 255, 0.07),
+    inset 0 0 0 3px rgba(0, 0, 0, 0.25);
 }
 
 /* 気泡 */
@@ -165,14 +211,14 @@ html:has(.game-body),
 /* 残り数とタイム */
 .hud {
   position: absolute;
-  top: max(0.8rem, env(safe-area-inset-top));
+  top: calc(var(--bezel) * 3.2);
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   gap: 1rem;
   padding: 0.3rem 0.9rem;
   border-radius: 999px;
-  background: rgba(10, 15, 35, 0.45);
+  background: rgba(0, 0, 0, 0.5);
   color: #fff;
   font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
@@ -183,16 +229,17 @@ html:has(.game-body),
 .hint-toast {
   position: absolute;
   left: 50%;
-  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 2rem);
+  bottom: 1.5rem;
   transform: translateX(-50%);
   width: max-content;
   max-width: calc(100% - 2rem);
   margin: 0;
   padding: 0.6rem 1rem;
   border-radius: 999px;
-  background: rgba(10, 15, 35, 0.6);
+  background: rgba(0, 0, 0, 0.6);
   color: #fff;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
   text-align: center;
   pointer-events: none;
   transition: opacity 0.4s;
@@ -205,6 +252,7 @@ html:has(.game-body),
 /* クリア画面 */
 .clear {
   position: fixed;
+  touch-action: manipulation;
   inset: 0;
   display: grid;
   place-items: center;

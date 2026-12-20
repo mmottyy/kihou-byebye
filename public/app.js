@@ -155,8 +155,15 @@ screen.addEventListener("pointerup", release);
 screen.addEventListener("pointercancel", release);
 
 // iOS Safari でのスクロール・ズーム・長押しメニューを止める（touch-action: none の念押し）
+// 外枠や画面の外を触ったときも止める。クリア画面のボタンは押せるように除く
 for (const type of ["touchstart", "touchmove"]) {
-  screen.addEventListener(type, (e) => e.preventDefault(), { passive: false });
+  document.addEventListener(
+    type,
+    (e) => {
+      if (!(e.target instanceof Element && e.target.closest("#clear"))) e.preventDefault();
+    },
+    { passive: false },
+  );
 }
 document.addEventListener("gesturestart", (e) => e.preventDefault());
 screen.addEventListener("contextmenu", (e) => e.preventDefault());

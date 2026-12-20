@@ -11,19 +11,22 @@
     <script type="module" src="/app.js"></script>
   </head>
   <body class="game-body">
-    <main id="screen" class="screen" aria-label="フィルムを貼ったばかりの画面。指でなぞって気泡を端まで押し出してください。">
-      <!-- フィルムの下に見えるスマホの画面（何も表示していない、つやのあるガラス） -->
-      <div class="display" aria-hidden="true"></div>
+    <div class="phone">
+      <main id="screen" class="screen" aria-label="フィルムを貼ったばかりのスマホの画面。指でなぞって気泡を端まで押し出してください。">
+        <!-- フィルムの下に見えるスマホの画面（何も表示していない） -->
+        <div class="display" aria-hidden="true"></div>
+        <div class="camera" aria-hidden="true"></div>
 
-      <div id="bubbles" class="bubbles"></div>
-      <div class="film" aria-hidden="true"></div>
+        <div id="bubbles" class="bubbles"></div>
+        <div class="film" aria-hidden="true"></div>
 
-      <div class="hud" aria-live="polite">
-        <span>のこり <strong id="remaining">0</strong></span>
-        <span id="timer" class="timer">0.0秒</span>
-      </div>
-      <p id="hint" class="hint-toast">指でなぞって、気泡を画面の端まで押し出そう</p>
-    </main>
+        <div class="hud" aria-live="polite">
+          <span>のこり <strong id="remaining">0</strong></span>
+          <span id="timer" class="timer">0.0秒</span>
+        </div>
+        <p id="hint" class="hint-toast">なぞって気泡を端まで押し出そう</p>
+      </main>
+    </div>
 
     <section id="clear" class="clear" hidden aria-labelledby="clear-title">
       <div class="clear-card">
